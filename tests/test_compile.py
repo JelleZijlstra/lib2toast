@@ -129,6 +129,7 @@ def test_subscript() -> None:
     assert_compiles("a[::2]")
     if sys.version_info >= (3, 11):
         assert_compiles("a[*b]")
+        assert_compiles("a[1, *b, 2:]")
     assert_compiles("a[b:=10]")
     assert_compiles("a[b:=10, c:=20]")
 
