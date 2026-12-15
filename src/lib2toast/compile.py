@@ -1351,6 +1351,9 @@ class Compiler(Visitor[ast.AST]):
             **get_line_range(node),
         )
 
+    # Black 26.12 gives starred subscripts their own grammar rule.
+    visit_subscript_star = visit_star_expr
+
     def visit_not_test(self, node: Node) -> ast.expr:
         return ast.UnaryOp(
             op=ast.Not(),
